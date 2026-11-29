@@ -28,4 +28,6 @@ Minimal local implementation: Go JSON-backed store (see go.mod, entry.go, store.
 
 Hardened for sidecar production: atomic writes (temp+rename), input validation (ID length/chars, content size), 0600 permissions, version flag, static stripped binary via `make build` (CGO_ENABLED=0 -ldflags="-s -w"). Suitable as companion process. Still not a complete system. Not independently verified.
 
-Specialized test module: `store_test.go` provides universal module tests for status rules, verification block requirement, validation, history append-only behavior, and persistence. Run with `make test` or `go test`. All tests passed in sandbox at addition time.
+Specialized test module: `store_test.go` provides universal module tests for status rules, verification block requirement, validation, history append-only behavior, and persistence.
+
+Active red-team module: `redteam_test.go` attempts adversarial cases (duplicate IDs, oversized content, invalid transitions, verification bypass, control characters, concurrent submits, malformed JSON). Empty file is rejected as invalid JSON (documented finding). Run with `go test`. Full suite passed after correction.
