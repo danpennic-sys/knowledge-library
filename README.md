@@ -20,4 +20,6 @@ Put it on screen. Show the distinction. Do not claim the system is built.
 
 ---
 
+Presentation of the standard: [Knowledge_Library_Standard.pptx](Knowledge_Library_Standard.pptx)
+
 Independent home for the Knowledge Library. Separate from Operator Pages core and QuantumGuard. Locked baseline: open contribution, visible status, verification requires recorded substance. Append-only history is policy only. No implementation started.
