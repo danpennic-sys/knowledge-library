@@ -37,7 +37,7 @@ type Repository struct {
 func main() {
 	repo := flag.String("repo", "danpennic-sys/knowledge-library", "repository name")
 	branch := flag.String("branch", "main", "branch")
-	outDir := flag.String("out", "OP-PROOF-PACKAGE-001", "output directory")
+	outDir := flag.String("out", "../OP-PROOF-PACKAGE-001", "output directory (relative to generator/)")
 	flag.Parse()
 
 	commit, err := run("git", "rev-parse", "HEAD")
@@ -60,7 +60,7 @@ func main() {
 		Status:    "PROPOSED",
 		Generated: now,
 		Generator: "generator/main.go",
-		Note:      "Generated package. Not locked. Does not mark itself verified. First target per continuity remains quantumguard.",
+		Note:      "Generated package. Not locked. Does not mark itself verified.",
 	}
 	writeJSON(filepath.Join(*outDir, "manifest.json"), man)
 
@@ -73,8 +73,9 @@ func main() {
 	}
 	writeJSON(filepath.Join(*outDir, "repository.json"), rep)
 
-	// Source inventory + checksums
-	files, checksums := inventory(".")
+	// Source inventory + checksums: walk parent of generator/
+	root := ".."
+	files, checksums := inventory(root)
 	writeJSON(filepath.Join(*outDir, "source-inventory.json"), map[string]any{
 		"files": files,
 		"note":  "Source inventory only. Not build provenance.",
@@ -125,7 +126,7 @@ func inventory(root string) ([]string, string) {
 	var files []string
 	var sums strings.Builder
 	filepath.Walk(root, func(path string, info os.FileInfo, err error) error {
-		if err != nil || info.IsDir() || strings.Contains(path, ".git") || strings.HasPrefix(path, "OP-PROOF-PACKAGE") || strings.HasPrefix(path, "generator") {
+		if err != nil || info.IsDir() || strings.Contains(path, ".git") || strings.Contains(path, "OP-PROOF-PACKAGE") || strings.Contains(path, "generator") {
 			return nil
 		}
 		rel, _ := filepath.Rel(root, path)
