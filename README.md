@@ -30,4 +30,6 @@ Hardened for sidecar production: atomic writes (temp+rename), input validation (
 
 Specialized test module: `store_test.go` provides universal module tests for status rules, verification block requirement, validation, history append-only behavior, and persistence.
 
-Active red-team module: `redteam_test.go` attempts adversarial cases (duplicate IDs, oversized content, invalid transitions, verification bypass, control characters, concurrent submits, malformed JSON). Empty file is rejected as invalid JSON (documented finding). Run with `go test`. Full suite passed after correction.
+Active red-team module: `redteam_test.go` attempts adversarial cases (duplicate IDs, oversized content, invalid transitions, verification bypass, control characters, concurrent submits, malformed JSON). Empty file is rejected as invalid JSON (documented finding).
+
+First-pass incoming tests: `incoming_test.go` exercises external entry points (CLI flags and external store file) rather than only internal methods. Covers missing required args, invalid ID, large content, incomplete verify, malformed/empty external store. Finding: content large enough to exceed OS argument limits is rejected by the OS before the binary runs. Full suite passed.
