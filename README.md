@@ -27,3 +27,5 @@ Independent home for the Knowledge Library. Separate from Operator Pages core an
 Minimal local implementation: Go JSON-backed store (see go.mod, entry.go, store.go, main.go, Makefile) matching ENTRY_SCHEMA.md under KL-MVP-001 Rev 0.1. Supports submit (Unverified), view, challenge, verify (requires complete verification block), withdraw. Local file only. No signatures, no hash chain, no API, no bulk import.
 
 Hardened for sidecar production: atomic writes (temp+rename), input validation (ID length/chars, content size), 0600 permissions, version flag, static stripped binary via `make build` (CGO_ENABLED=0 -ldflags="-s -w"). Suitable as companion process. Still not a complete system. Not independently verified.
+
+Specialized test module: `store_test.go` provides universal module tests for status rules, verification block requirement, validation, history append-only behavior, and persistence. Run with `make test` or `go test`. All tests passed in sandbox at addition time.
