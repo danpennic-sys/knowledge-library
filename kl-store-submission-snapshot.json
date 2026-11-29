@@ -1,0 +1,16 @@
+[
+  {
+    "id": "qg-proof-package-001-r0.1",
+    "content": "OP-PROOF-PACKAGE-001 Rev 0.1 for danpennic-sys/quantumguard at commit 36b94a29fd435bc8e39650cafff9bedec5596f2e. Locked package. Source inventory and checksums present. Does not mark itself verified.",
+    "status": "Unverified",
+    "submitted_at": "2026-11-29T02:38:27.481808345Z",
+    "submitted_by": "operator-pages",
+    "history": [
+      {
+        "at": "2026-11-29T02:38:27.481808345Z",
+        "status": "Unverified",
+        "note": "submitted"
+      }
+    ]
+  }
+]
