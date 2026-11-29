@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Operator Pages LLC
+// SPDX-License-Identifier: MIT
+
 package main
 
 import (
