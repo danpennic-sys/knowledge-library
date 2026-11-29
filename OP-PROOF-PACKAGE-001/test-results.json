@@ -1,0 +1,8 @@
+{
+  "command": "go test -count=1 .",
+  "exit_code": 0,
+  "result": "ok github.com/danpennic-sys/knowledge-library 1.241s",
+  "date": "2026-11-28",
+  "environment": "sandbox, Go 1.22",
+  "note": "Test execution, not independent verification. Definitions of tests are separate from this execution."
+}

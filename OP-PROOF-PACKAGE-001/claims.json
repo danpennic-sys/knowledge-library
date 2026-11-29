@@ -1,0 +1,30 @@
+{
+  "claims": [
+    {
+      "claim": "ENTRY_SCHEMA.md defines required fields under KL-MVP-001 Rev 0.1",
+      "supported_by": "file contents and review in session",
+      "does_not_support": "implementation completeness or system existence"
+    },
+    {
+      "claim": "Local Go store implements submit/view/challenge/verify/withdraw with status rules",
+      "supported_by": "source inspection and test execution",
+      "does_not_support": "production readiness or independent verification"
+    },
+    {
+      "claim": "Full local test suite passed",
+      "supported_by": "go test exit 0 at commit a5ed63d",
+      "does_not_support": "exhaustive coverage or external audit"
+    },
+    {
+      "claim": "Static stripped binary builds",
+      "supported_by": "CGO_ENABLED=0 go build -ldflags='-s -w' succeeded, 1.8 MB",
+      "does_not_support": "runtime behavior under all conditions"
+    }
+  ],
+  "explicit_non_claims": [
+    "Not production-ready",
+    "Not independently verified",
+    "No signatures or hash chain in MVP",
+    "No public API"
+  ]
+}

@@ -1,0 +1,3 @@
+BUILD_SUCCESS
+binary size: 1.8M
+CGO_ENABLED=0 -ldflags=-s -w

@@ -1,0 +1,9 @@
+{
+  "command": "CGO_ENABLED=0 go build -ldflags='-s -w' -o kl .",
+  "exit_code": 0,
+  "binary_size": "1.8M",
+  "static": true,
+  "stripped": true,
+  "date": "2026-11-28",
+  "note": "Build succeeded. Not proof of runtime behavior."
+}

@@ -1,0 +1,17 @@
+{
+  "files": [
+    "ENTRY_SCHEMA.md",
+    "Knowledge_Library_Standard.pptx",
+    "Makefile",
+    "README.md",
+    "SECURITY.md",
+    "entry.go",
+    "go.mod",
+    "incoming_test.go",
+    "main.go",
+    "redteam_test.go",
+    "store.go",
+    "store_test.go"
+  ],
+  "note": "Source inventory only. Not build provenance."
+}
