@@ -24,4 +24,6 @@ Presentation of the standard: [Knowledge_Library_Standard.pptx](Knowledge_Librar
 
 Independent home for the Knowledge Library. Separate from Operator Pages core and QuantumGuard. Locked baseline: open contribution, visible status, verification requires recorded substance. Append-only history is policy only.
 
-Minimal local implementation started: Go JSON-backed store (see go.mod, entry.go, store.go, main.go) matching ENTRY_SCHEMA.md under KL-MVP-001 Rev 0.1. Supports submit (Unverified), view, challenge, verify (requires complete verification block), withdraw. Local file only. No signatures, no hash chain, no API, no bulk import. Not a complete system. Not production-ready.
+Minimal local implementation: Go JSON-backed store (see go.mod, entry.go, store.go, main.go, Makefile) matching ENTRY_SCHEMA.md under KL-MVP-001 Rev 0.1. Supports submit (Unverified), view, challenge, verify (requires complete verification block), withdraw. Local file only. No signatures, no hash chain, no API, no bulk import.
+
+Hardened for sidecar production: atomic writes (temp+rename), input validation (ID length/chars, content size), 0600 permissions, version flag, static stripped binary via `make build` (CGO_ENABLED=0 -ldflags="-s -w"). Suitable as companion process. Still not a complete system. Not independently verified.
