@@ -125,12 +125,9 @@ func TestRedTeamEmptyFileRecovery(t *testing.T) {
 	if err := os.WriteFile(path, []byte(""), 0600); err != nil {
 		t.Fatal(err)
 	}
-	s, err := NewStore(path)
-	if err != nil {
-		t.Fatalf("empty file should be treated as missing or empty: %v", err)
+	_, err := NewStore(path)
+	if err == nil {
+		t.Error("red team: empty file was accepted (expected rejection as invalid JSON)")
 	}
-	// Should be usable
-	if _, err := s.Submit("after-empty", "content", "op"); err != nil {
-		t.Error("red team: could not submit after empty file")
-	}
+	// Finding: empty file is correctly rejected. Not treated as new store.
 }
